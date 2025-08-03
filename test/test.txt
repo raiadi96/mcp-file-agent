@@ -1,0 +1,79 @@
+==============================
+🧪 MCP FILE AGENT TEST CASES
+==============================
+
+SETUP:
+------
+1. Activate virtual environment:
+   $ source venv/bin/activate
+
+2. Start Ollama in a separate terminal:
+   $ ollama run phi3
+
+3. Ensure working directory has this structure:
+   ├── main.py
+   ├── planner/ollama_planner.py
+   ├── tools/fs_tool.py
+   ├── tools/gdrive_tool.py
+
+4. Create sample file:
+   $ echo "hello world" > test.txt
+   $ mkdir -p backup
+
+------------------------------------
+TEST 1: List all `.txt` files
+------------------------------------
+Input:
+> list all txt files
+
+Expected Output:
+['test.txt']
+
+
+------------------------------------
+TEST 2: Move `test.txt` to `backup/`
+------------------------------------
+Input:
+> move test.txt to backup/test.txt
+
+Expected Output:
+✅ Moved test.txt to backup/test.txt
+
+Validate:
+$ ls backup/
+# Should contain: test.txt
+
+
+------------------------------------
+TEST 3: Upload file to Google Drive
+------------------------------------
+Input:
+> upload backup/test.txt to google drive
+
+Expected Output:
+📤 Uploaded 'backup/test.txt' to Google Drive (mocked).
+
+
+------------------------------------
+TEST 4: Invalid tool call
+------------------------------------
+Input:
+> make me a pizza
+
+Expected Output:
+❌ Unknown tool OR ⚠️ Error: ...
+
+
+------------------------------------
+TEST 5: Exit the agent
+------------------------------------
+Input:
+> exit
+
+Expected Output:
+👋 Goodbye.
+
+
+==============================
+✅ ALL TESTS COMPLETE
+==============================
